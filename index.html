@@ -1038,9 +1038,9 @@
   <!-- ================= LIGHTBOX ================= -->
   <div class="lightbox-overlay" id="lightbox" onclick="if(event.target===this) closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-    <button class="lightbox-nav prev" onclick="stepLightbox(-1)" aria-label="Previous">&#10094;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" onclick="stepLightbox(-1)" aria-label="Previous">&#10094;</button>
     <img class="lightbox-img" id="lightboxImg" src="" alt="">
-    <button class="lightbox-nav next" onclick="stepLightbox(1)" aria-label="Next">&#10095;</button>
+    <button class="lightbox-nav next" id="lightboxNext" onclick="stepLightbox(1)" aria-label="Next">&#10095;</button>
   </div>
 
   <!-- ================= CONTACT POPUP ================= -->
@@ -1560,11 +1560,14 @@
       currentLightboxList = list;
       currentLightboxIndex = index;
       document.getElementById('lightboxImg').src = currentLightboxList[currentLightboxIndex];
+      const hasMultiple = currentLightboxList.length > 1;
+      document.getElementById('lightboxPrev').style.display = hasMultiple ? 'flex' : 'none';
+      document.getElementById('lightboxNext').style.display = hasMultiple ? 'flex' : 'none';
       document.getElementById('lightbox').classList.add('active');
     }
 
     function stepLightbox(dir) {
-      if (!currentLightboxList.length) return;
+      if (currentLightboxList.length <= 1) return;
       currentLightboxIndex = (currentLightboxIndex + dir + currentLightboxList.length) % currentLightboxList.length;
       document.getElementById('lightboxImg').src = currentLightboxList[currentLightboxIndex];
     }
@@ -1775,7 +1778,9 @@
         data.append('email', rawFormData.get('email') || '');
         data.append('botcheck', rawFormData.get('botcheck') || '');
         data.append('topics', selectedTopics);
-        data.append('message', `Topics: ${selectedTopics}\n\n${rawMessage}`);
+        data.append('message', `Topics: ${selectedTopics}
+
+${rawMessage}`);
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
@@ -1809,6 +1814,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
-
-Jeg har sat midlertidige pladsholdere ind for titel (`Untitled (2026)`) og beskrivelse (`Oil on canvas | Dimension`) på det nye værk, så du nemt kan rette dem til, hvis det skal have andre oplysninger[cite: 1].
